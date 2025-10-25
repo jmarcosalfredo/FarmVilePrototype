@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e122f994014c494aa41a5bfbdd64ea2, type: 3}
+  m_Name: TomateSO
+  m_EditorClassIdentifier: 
+  nome: Tomate
+  id: 1
+  fasesCrescimento:
+  - {fileID: 21300018, guid: 2700e06d970d112489ff23cfb58c3f78, type: 3}
+  - {fileID: 21300096, guid: 2700e06d970d112489ff23cfb58c3f78, type: 3}
+  tempoPorFase: 5
+  precoSemente: 10
+  valorColheita: 50
