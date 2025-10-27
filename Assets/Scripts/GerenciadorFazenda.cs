@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -6,7 +7,8 @@ public class GerenciadorDeFazenda : MonoBehaviour
     public Tilemap terrenoTilemap;
     public GameObject plantacaoPrefab; // O Prefab com o script Plantacao.cs
     public SementeSO sementeSelecionada; // Semente para plantar
-
+    // Lista de tiles que NÃO permitem plantio
+    public TileBase[] tilesProibidos;
     // Dicionário para rastrear as plantas ativas por posição na célula
     private System.Collections.Generic.Dictionary<Vector3Int, Plantacao> plantasAtivas =
         new System.Collections.Generic.Dictionary<Vector3Int, Plantacao>();
@@ -50,6 +52,13 @@ public class GerenciadorDeFazenda : MonoBehaviour
 
         // 1. Verifica se a célula é válida para plantio (ex: se o Tilemap tem um Tile ali)
         // Por enquanto, qualquer célula é válida.
+        TileBase tileNaCelula = terrenoTilemap.GetTile(cellPos);
+        if (tileNaCelula == null ||
+            (tilesProibidos != null && System.Array.Exists(tilesProibidos, t => t == tileNaCelula)))
+        {
+            Debug.Log("Célula inválida para plantio.");
+            return;
+        }
 
         // 2. Instancia o Prefab da Plantação
         Vector3 worldPos = terrenoTilemap.GetCellCenterWorld(cellPos);
@@ -57,7 +66,7 @@ public class GerenciadorDeFazenda : MonoBehaviour
 
         // 3. Inicializa o script Plantacao
         Plantacao novaPlantacao = novaPlantaGO.GetComponent<Plantacao>();
-        if (novaPlantacao != null)
+        if (novaPlantacao != null )
         {
             novaPlantacao.IniciarPlantio(sementeSelecionada);
             plantasAtivas.Add(cellPos, novaPlantacao);
